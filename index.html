@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Голубь</title>
+  <script
+    type="module"
+    src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"
+  ></script>
+  <style>
+    :root {
+      --bg: #f2e6d6;
+      --card: rgba(255, 250, 243, 0.82);
+      --line: rgba(31, 36, 35, 0.12);
+      --text: #18211f;
+      --muted: #5f685f;
+      --accent: #c26f3d;
+      --accent-2: #9a4e2b;
+      --shadow: 0 24px 60px rgba(77, 52, 28, 0.14);
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(194, 111, 61, 0.18), transparent 24%),
+        linear-gradient(180deg, #f7efe4 0%, var(--bg) 100%);
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 24px));
+      margin: 0 auto;
+      padding: 20px 0 30px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .intro {
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      line-height: 1.05;
+    }
+
+    .notes {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .note {
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(24, 33, 31, 0.08);
+      background: rgba(255, 255, 255, 0.42);
+    }
+
+    .note h2 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .note p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .viewer {
+      padding: 14px;
+      background:
+        radial-gradient(circle at top, rgba(194, 111, 61, 0.16), transparent 24%),
+        linear-gradient(135deg, #20342e 0%, #12211d 58%, #0c1614 100%);
+    }
+
+    model-viewer {
+      width: 100%;
+      height: min(72vh, 760px);
+      min-height: 460px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.16), transparent 24%),
+        linear-gradient(180deg, rgba(244, 233, 214, 0.12) 0%, rgba(11, 17, 16, 0.42) 100%);
+      --poster-color: transparent;
+    }
+
+    .ar-button {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff8f0;
+      font: 700 0.95rem/1 "Segoe UI", system-ui, sans-serif;
+      box-shadow: 0 18px 40px rgba(194, 111, 61, 0.28);
+      cursor: pointer;
+    }
+
+    @media (max-width: 760px) {
+      .notes {
+        grid-template-columns: 1fr;
+      }
+
+      model-viewer {
+        height: 62vh;
+        min-height: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="panel intro">
+      <h1>Голубь</h1>
+
+      <div class="notes">
+        <article class="note">
+          <h2>Что видно на компьютере</h2>
+          <p>
+            Модель открывается прямо на странице. Её можно вращать, приближать и
+            рассматривать в браузере.
+          </p>
+        </article>
+
+        <article class="note">
+          <h2>Что происходит на телефоне</h2>
+          <p>
+            После открытия страницы можно нажать кнопку AR и перейти к просмотру модели
+            через камеру устройства.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel viewer">
+      <model-viewer
+        src="./model/beard.glb"
+        alt="3D-модель голубя"
+        camera-controls
+        auto-rotate
+        auto-rotate-delay="500"
+        rotation-per-second="18deg"
+        camera-target="0m 1.98m 0m"
+        camera-orbit="28deg 74deg 20m"
+        min-camera-orbit="auto auto 12m"
+        max-camera-orbit="auto auto 32m"
+        field-of-view="30deg"
+        ar
+        ar-modes="webxr scene-viewer quick-look"
+        shadow-intensity="1.15"
+        exposure="1"
+        interaction-prompt="auto"
+        touch-action="pan-y"
+      >
+        <button class="ar-button" slot="ar-button">Запустить AR</button>
+      </model-viewer>
+    </section>
+  </main>
+</body>
+</html>
